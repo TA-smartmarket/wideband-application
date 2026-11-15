@@ -54,14 +54,6 @@
                 android:textColor="@color/sm_green"
                 android:textSize="13sp" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnEndSession"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/end_session"
-                android:textColor="@color/sm_green"
-                android:textSize="13sp" />
         </LinearLayout>
 
         <!-- Search box (top) -->
@@ -138,7 +130,7 @@
                         android:layout_marginTop="2dp"
                         android:textColor="@color/sm_muted"
                         android:textSize="12sp"
-                        tools:text="Mode Demo — belum ada perintah navigasi" />
+                        tools:text="Troli siap dipakai" />
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
@@ -163,15 +155,6 @@
             app:cardElevation="0dp"
             app:strokeWidth="0dp">
 
-            <TextView
-                android:id="@+id/tvPromo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="16dp"
-                android:textColor="@color/sm_green_dark"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                tools:text="Promo: Diskon demo untuk katalog lokal" />
         </com.google.android.material.card.MaterialCardView>
 
         <TextView

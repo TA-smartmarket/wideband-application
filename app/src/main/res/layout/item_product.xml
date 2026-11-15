@@ -17,15 +17,12 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <TextView
-            android:id="@+id/tvEmoji"
+        <ImageView
             android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:background="@drawable/bg_emoji"
+            android:layout_height="140dp"
+            android:background="@color/white"
             android:gravity="center"
-            android:textSize="34sp"
-            tools:ignore="HardcodedText"
-            tools:text="🥕" />
+            android:src="@drawable/ayambawang" />
 
         <TextView
             android:id="@+id/tvName"
@@ -37,7 +34,7 @@
             android:textColor="@color/sm_text"
             android:textSize="13sp"
             android:textStyle="bold"
-            tools:text="Wortel Segar 500g" />
+            tools:text="INDOMIE MIE AYAH BAWANG 69GR" />
 
         <TextView
             android:id="@+id/tvPrice"
@@ -47,7 +44,7 @@
             android:textColor="@color/sm_green_dark"
             android:textSize="14sp"
             android:textStyle="bold"
-            tools:text="Rp 8.500" />
+            tools:text="Rp 3.100" />
 
         <TextView
             android:id="@+id/tvStock"
@@ -58,4 +55,5 @@
             android:textSize="11sp"
             tools:text="Stok 40" />
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

@@ -17,8 +17,8 @@
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/back"
             android:src="@drawable/ic_back" />
@@ -47,15 +47,15 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:id="@+id/tvEmoji"
+            <ImageView
+                android:src="@drawable/koppi"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
-                android:background="@drawable/bg_emoji"
+                android:background="@color/white"
                 android:gravity="center"
                 android:textSize="72sp"
                 tools:ignore="HardcodedText"
-                tools:text="🥕" />
+                tools:text="" />
 
             <TextView
                 android:id="@+id/tvCategory"
@@ -65,7 +65,7 @@
                 android:textColor="@color/sm_green"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                tools:text="Sayur &amp; Buah" />
+                tools:text="Makanan &amp; Minuman" />
 
             <TextView
                 android:id="@+id/tvName"
@@ -75,7 +75,7 @@
                 android:textColor="@color/sm_text"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                tools:text="Wortel Segar 500g" />
+                tools:text="Kapal Api Special Mix Kopi Renteng (10 sachet, 23 Gram)" />
 
             <TextView
                 android:id="@+id/tvDescription"
@@ -84,7 +84,7 @@
                 android:layout_marginTop="8dp"
                 android:textColor="@color/sm_muted"
                 android:textSize="14sp"
-                tools:text="Wortel lokal segar kemasan 500 gram." />
+                tools:text="Kemasan Renteng isi 10 Sachet x 25 gram." />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardInfo"
@@ -117,15 +117,8 @@
                             android:textColor="@color/sm_green_dark"
                             android:textSize="22sp"
                             android:textStyle="bold"
-                            tools:text="Rp 8.500" />
+                            tools:text="Rp 20.900" />
 
-                        <TextView
-                            android:id="@+id/tvStock"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/sm_muted"
-                            android:textSize="13sp"
-                            tools:text="Stok: 40" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -152,7 +145,7 @@
                 android:layout_marginTop="16dp"
                 android:textColor="@color/sm_muted"
                 android:textSize="13sp"
-                tools:text="Rak: Sayur &amp; Buah" />
+                tools:text="Rak: Makanan &amp; Minuman" />
         </LinearLayout>
     </ScrollView>
 

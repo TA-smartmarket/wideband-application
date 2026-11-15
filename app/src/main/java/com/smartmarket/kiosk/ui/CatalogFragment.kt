@@ -49,8 +49,6 @@ class CatalogFragment : Fragment() {
         binding.rvCatalog.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvCatalog.adapter = adapter
 
-        binding.tvSource.text = "Sumber: Data Demo"
-
         binding.btnBack.setOnClickListener {
             requireActivity().supportFragmentManager.popBackStack()
         }

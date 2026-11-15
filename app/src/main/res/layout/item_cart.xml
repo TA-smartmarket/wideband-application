@@ -18,15 +18,11 @@
         android:orientation="horizontal"
         android:padding="12dp">
 
-        <TextView
-            android:id="@+id/tvEmoji"
+        <ImageView
+            android:src="@drawable/ayambawang"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="@drawable/bg_emoji"
-            android:gravity="center"
-            android:textSize="24sp"
-            tools:ignore="HardcodedText"
-            tools:text="🥕" />
+            android:background="@color/white"/>
 
         <LinearLayout
             android:layout_width="0dp"
@@ -44,7 +40,7 @@
                 android:textColor="@color/sm_text"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                tools:text="Wortel Segar 500g" />
+                tools:text="INDOMIE MIE AYAH BAWANG 69GR" />
 
             <TextView
                 android:id="@+id/tvPrice"
@@ -54,7 +50,7 @@
                 android:textColor="@color/sm_green_dark"
                 android:textSize="13sp"
                 android:textStyle="bold"
-                tools:text="Rp 8.500" />
+                tools:text="Rp 3.100" />
         </LinearLayout>
 
         <!-- Read-only quantity badge: system-confirmed, no +/- controls. -->

@@ -33,7 +33,6 @@ class CartAdapter : ListAdapter<CartItem, CartAdapter.Holder>(Diff) {
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: CartItem) {
-            binding.tvEmoji.text = emojiFor(item)
             binding.tvName.text = item.name
             binding.tvPrice.text = "${formatRupiah(item.subtotal)} (×${item.quantity})"
             binding.tvQuantity.text = item.quantity.toString()

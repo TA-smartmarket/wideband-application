@@ -38,7 +38,6 @@ class ProductAdapter(
         }
 
         fun bind(product: Product) {
-            binding.tvEmoji.text = product.emoji
             binding.tvName.text = product.name
             binding.tvPrice.text = formatRupiah(product.price)
             binding.tvStock.text = "Stok ${product.stock}"

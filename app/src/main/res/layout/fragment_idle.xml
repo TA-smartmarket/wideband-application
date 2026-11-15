@@ -93,13 +93,5 @@
             app:backgroundTint="@color/sm_green"
             app:cornerRadius="14dp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:gravity="center"
-            android:text="@string/welcome_footer"
-            android:textColor="@color/sm_muted"
-            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>

@@ -34,8 +34,8 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:layout_height="106dp"
+                android:gravity="center"
                 android:orientation="horizontal"
                 android:padding="16dp">
 
@@ -44,7 +44,7 @@
                     android:layout_height="64dp"
                     android:background="@drawable/bg_emoji"
                     android:gravity="center"
-                    android:text="👤"
+                    android:text="&quot;?&quot;"
                     android:textSize="32sp"
                     tools:ignore="HardcodedText" />
 
@@ -59,7 +59,7 @@
                         android:id="@+id/tvAccountName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pengguna Troli"
+                        android:text="User"
                         android:textColor="@color/sm_text"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -69,21 +69,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Belum ada akun — mode lokal (login dinonaktifkan)"
+                        android:text="Belum ada akun"
                         android:textColor="@color/sm_muted"
                         android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Info Sesi"
-            android:textColor="@color/sm_text"
-            android:textSize="16sp"
-            android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -93,29 +84,6 @@
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/sm_divider"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Belanja bersifat lokal dan tidak memerlukan login."
-                    android:textColor="@color/sm_muted"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Keranjang diisi oleh sistem (RFID/backend), bukan manual."
-                    android:textColor="@color/sm_muted"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            app:strokeWidth="1dp"/>
     </LinearLayout>
 </ScrollView>

@@ -30,7 +30,7 @@
             android:layout_marginTop="4dp"
             android:textColor="@color/sm_muted"
             android:textSize="12sp"
-            tools:text="Denah: DEMO · Posisi: Tidak terhubung" />
+            tools:text="Posisi: Tidak terhubung" />
     </LinearLayout>
 
     <com.smartmarket.kiosk.ui.MapView
@@ -83,7 +83,7 @@
                 android:textColor="@color/sm_text"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                tools:text="Status troli: belum ada perintah navigasi" />
+                tools:text="Status troli: Menuju...." />
 
             <TextView
                 android:id="@+id/tvRouteInfo"
@@ -92,8 +92,9 @@
                 android:layout_marginTop="4dp"
                 android:textColor="@color/sm_muted"
                 android:textSize="12sp"
-                android:visibility="visible"
-                tools:text="Rute: 3 tahap · jarak estimasi 370 unit" />
+                android:visibility="gone"
+                tools:text="Rute: 3 tahap · jarak estimasi 12 unit" />
+
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

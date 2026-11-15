@@ -72,17 +72,14 @@ class ProductDetailFragment : Fragment() {
         binding.tvName.text = "Produk tidak ditemukan"
         binding.tvPrice.text = ""
         binding.tvDescription.text = ""
-        binding.tvEmoji.text = "?"
         binding.btnNavigate.isEnabled = false
     }
 
     private fun render() {
         val p = product ?: return
-        binding.tvEmoji.text = p.emoji
         binding.tvName.text = p.name
         binding.tvDescription.text = p.description
         binding.tvPrice.text = formatRupiah(p.price)
-        binding.tvStock.text = "Stok: ${p.stock}"
 
         val category = DemoCatalog.categories.firstOrNull { it.id == p.categoryId }
         binding.tvCategory.text = category?.title ?: p.categoryId
