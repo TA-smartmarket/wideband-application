@@ -41,7 +41,7 @@ app/src/main/java/com/smartmarket/kiosk/
 │   ├── local/                 # DemoCatalog (18 produk), DemoMap (denah)
 │   ├── algorithm/Dijkstra.kt  # shortest path (murni Kotlin)
 │   ├── repository/            # CatalogRepository + demo impl; CartRepository (seam RFID)
-│   └── uwb/                   # UwbPositioningRepository (GET /api/v1/state)
+│   └── uwb/                   # UwbPositioningRepository (GET /api/v1/navigation/*)
 ├── integration/               # TrolleyNavigationRepository + simulator
 ├── ui/                        # Fragment + Adapter + MapView (custom Canvas)
 └── util/FormatUtils.kt        # formatRupiah
@@ -50,18 +50,19 @@ app/src/main/res/layout/       # activity_main + fragment_* + item_* (XML)
 
 ## Integrasi UWB (positioning)
 
-- Server Flask `wideband-positioning` (`GET /api/v1/state`) dipolling tiap 1 detik.
+- Server `wideband-positioning` dipolling tiap 1 detik lewat
+  `GET /api/v1/navigation/map` (ukuran denah) dan `/position` (posisi tag).
 - Tag troli dapat dikonfigurasi lewat Gradle (`UWB_TAG_ID`, default `tag-1`).
-- Alamat server dapat dikonfigurasi lewat `UWB_BASE_URL`; default
-  `http://10.0.2.2:8080/` (localhost host dari **emulator**). Untuk HP fisik di
-  LAN, build dengan:
-  `./gradlew.bat assembleDebug -PUWB_BASE_URL=http://<ip-lan>:8080/`.
+- Default `UWB_BASE_URL` adalah server online
+  `https://uwb.103-155-224-184.sslip.io/`. Untuk server lokal, build dengan
+  `./gradlew.bat assembleDebug -PUWB_BASE_URL=http://<ip-lan>:8080/`
+  (dari emulator: `http://10.0.2.2:8080/`).
 - Posisi UWB ditampilkan hanya saat tag online dan belum usang; tanpa server
   tampil "Tidak terhubung" (tidak ada koordinat palsu). Posisi troli berasal dari
   tag UWB, **bukan** GPS HP.
 - Data UWB vs demo dibedakan dengan label eksplisit.
-- Dimensi ruangan memakai `room.width` × `room.depth` dari kontrak `GET /api/v1/state`
-  (bukan `room.height`, yang merupakan tinggi plafon/Z).
+- Dimensi ruangan memakai `width_m` × `height_m` dari `GET /api/v1/navigation/map`
+  (`height_m` adalah panjang denah 2D, bukan tinggi plafon).
 
 ## Integrasi navigasi (troli)
 

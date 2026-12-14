@@ -14,12 +14,10 @@ android {
         versionCode = 3
         versionName = "3.0"
 
-        // UWB positioning server (Flask, wideband-positioning repo). Default targets
-        // the host's localhost from an Android emulator (10.0.2.2). On a physical
-        // phone running against a LAN server, override SYSTEM_IMAGE the value:
-        //   -PUWB_BASE_URL=http://192.168.x.y:8080/
-        // See docs: no "localhost" is hardcoded as the production address.
-        val uwbBaseUrl = (project.findProperty("UWB_BASE_URL") as String?) ?: "http://10.0.2.2:8080/"
+        // UWB positioning server (Flask, wideband-positioning repo). Default: the
+        // online server. For a local server override the value, for example from
+        // an Android emulator:  -PUWB_BASE_URL=http://10.0.2.2:8080/
+        val uwbBaseUrl = (project.findProperty("UWB_BASE_URL") as String?) ?: "https://uwb.103-155-224-184.sslip.io/"
         val uwbTagId = (project.findProperty("UWB_TAG_ID") as String?) ?: "tag-1"
 
         buildConfigField("String", "UWB_BASE_URL", "\"$uwbBaseUrl\"")

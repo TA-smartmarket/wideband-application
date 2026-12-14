@@ -46,7 +46,6 @@ class HomeFragment : Fragment() {
 
         binding.tvGreeting.text = "Halo, Selamat Datang"
         binding.tvSubtitle.text = "Apa yang ingin kamu beli hari ini?"
-        binding.tvPromo.text = "Promo: katalog demo lokal — harga tidak mencerminkan transaksi nyata"
 
         adapter = ProductAdapter(onClick = { product ->
             navigator.showProductDetail(product.id)
