@@ -15,6 +15,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.IOException
+import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 
 /** Whether the position origin is real UWB hardware or none (offline/demo). */
@@ -22,7 +23,7 @@ enum class UwbSource { NONE, REAL }
 
 /**
  * Snapshot of the configured trolley tag's position and connection quality, as
- * reported by the positioning server (`GET /api/v1/state`). Coordinates are
+ * reported by the positioning server (`GET /api/v1/navigation/position`). Coordinates are
  * metres in the room frame (origin bottom-left, +X right, +Y up — as per the
  * positioning server contract). `NONE` means "no real position yet".
  */
@@ -37,9 +38,9 @@ data class UwbState(
     val source: UwbSource = UwbSource.NONE,
     val stale: Boolean = false,
     val error: String? = null,
-    /** Room planar width (X span) in metres, from `/api/v1/state` → `room.width`. */
+    /** Room planar width (X span) in metres, from `/api/v1/navigation/map` → `width_m`. */
     val roomWidthM: Float = 0f,
-    /** Room planar depth/Y span in metres, from `room.depth` (NOT `room.height`, the ceiling). */
+    /** Room planar depth/Y span in metres, from `height_m` of the same 2D map. */
     val roomHeightM: Float = 0f,
 )
 
@@ -96,21 +97,20 @@ class UwbPositioningRepository(
 
     /** Performs a single poll; idempotent and safe to call repeatedly. */
     fun pollOnce() {
-        val url = baseUrl.trimEnd('/') + "/api/v1/state"
-        val request = Request.Builder().url(url).get().build()
+        val base = baseUrl.trimEnd('/') + "/api/v1/navigation"
         try {
-            client.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) {
-                    updateDisconnected("Server UWB: HTTP ${resp.code}")
-                    return
-                }
-                val body = resp.body?.string()
-                if (body.isNullOrBlank()) {
-                    updateDisconnected("Respons UWB kosong")
-                    return
-                }
-                applyStateJson(body)
+            val (mapCode, mapBody) = fetch("$base/map")
+            if (mapCode !in 200..299) {
+                updateDisconnected("Server UWB: HTTP $mapCode")
+                return
             }
+            // 404 = server reachable, but the tag has no position yet.
+            val (posCode, posBody) = fetch("$base/position?tag=" + URLEncoder.encode(tagId, "UTF-8"))
+            if (posCode !in 200..299 && posCode != 404) {
+                updateDisconnected("Server UWB: HTTP $posCode")
+                return
+            }
+            applyNavigationJson(JSONObject(mapBody), if (posCode == 404) null else JSONObject(posBody))
         } catch (e: IOException) {
             updateDisconnected("Tidak terhubung ke server UWB")
         } catch (e: Exception) {
@@ -118,73 +118,47 @@ class UwbPositioningRepository(
         }
     }
 
-    private fun applyStateJson(body: String) {
-        val root = JSONObject(body)
-        val room = root.optJSONObject("room")
-        val roomW = room?.optDouble("width")?.toFloat() ?: 0f
-        // Planar Y extent is `depth` in the frozen contract (`room.width`/`room.depth`/
-        // `room.height`); `height` is the ceiling (Z), which is NOT a map dimension.
-        val roomH = room?.optDouble("depth")?.toFloat() ?: 0f
-
-        val tag = findTag(root)
-        if (tag == null) {
-            _state.value = UwbState(
-                connected = true,
-                tagOnline = false,
-                source = UwbSource.REAL,
-                stale = isStale(),
-                roomWidthM = roomW,
-                roomHeightM = roomH,
-            )
-            return
+    private fun fetch(url: String): Pair<Int, String> =
+        client.newCall(Request.Builder().url(url).get().build()).execute().use { resp ->
+            resp.code to (resp.body?.string() ?: "")
         }
 
-        val online = tag.optBoolean("online", false)
-        val x = optFloat(tag, "x")
-        val y = optFloat(tag, "y")
-        val confidence = optFloat(tag, "confidence")
-        val ambiguous = tag.optBoolean("ambiguous", false)
-        val lastSeen = tag.optLong("last_seen", 0L)
+    private fun applyNavigationJson(map: JSONObject, sample: JSONObject?) {
+        // `height_m` is the planar Y span of the 2D map, not the ceiling height.
+        val roomW = map.getDouble("width_m").toFloat()
+        val roomH = map.getDouble("height_m").toFloat()
+        val position = sample?.optJSONObject("position")
+        val x = position?.let { optFloat(it, "x_m") }
+        val y = position?.let { optFloat(it, "y_m") }
+        // The server sets `valid` to false when the sample is old or out of range.
+        val valid = sample?.optBoolean("valid", false) == true
 
-        if (online && x != null && y != null) {
+        if (valid && x != null && y != null) {
             lastGoodElapsedMs = SystemClock.elapsedRealtime()
             _state.value = UwbState(
                 connected = true,
                 tagOnline = true,
                 x = x,
                 y = y,
-                confidence = confidence,
-                ambiguous = ambiguous,
-                lastSeenM = lastSeen,
+                confidence = optFloat(sample!!, "quality"),
                 source = UwbSource.REAL,
-                stale = false,
-                error = null,
                 roomWidthM = roomW,
                 roomHeightM = roomH,
             )
             return
         }
 
-        // Server reachable but this tag has no usable position yet.
+        // Server reachable but this tag has no usable position now.
         val hadData = _state.value.x != null
         _state.value = UwbState(
             connected = true,
-            tagOnline = online,
-            source = if (online || hadData) UwbSource.REAL else UwbSource.NONE,
+            tagOnline = false,
+            source = if (hadData) UwbSource.REAL else UwbSource.NONE,
             stale = hadData && isStale(),
-            error = if (online) "Posisi tag belum tersedia" else "Tag UWB offline",
+            error = if (sample == null) "Tag UWB offline" else "Posisi tag belum tersedia",
             roomWidthM = roomW,
             roomHeightM = roomH,
         )
-    }
-
-    private fun findTag(root: JSONObject): JSONObject? {
-        val tags = root.optJSONArray("tags") ?: return null
-        for (i in 0 until tags.length()) {
-            val t = tags.optJSONObject(i) ?: continue
-            if (t.optString("id") == tagId) return t
-        }
-        return null
     }
 
     private fun updateDisconnected(message: String) {

@@ -31,7 +31,7 @@ class AppContainer(context: Context) {
     val trolleyRepository: TrolleyNavigationRepository =
         DemoTrolleyNavigationRepository().also { it.enterDemoMode() }
 
-    /** Polls the UWB positioning server (`GET /api/v1/state`) when available. */
+    /** Polls the UWB positioning server (`GET /api/v1/navigation/position`) when available. */
     val uwbRepository: UwbPositioningRepository =
         UwbPositioningRepository(
             baseUrl = BuildConfig.UWB_BASE_URL,
